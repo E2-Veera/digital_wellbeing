@@ -8,7 +8,7 @@
 
 <br>
 
-<a href="dist/Glow-Reminder.dmg">
+<a href="https://github.com/E2-Veera/digital_wellbeing/raw/main/dist/Glow-Reminder.dmg">
   <img src="https://img.shields.io/badge/Download-Glow%20Reminder.dmg-2ea44f?style=for-the-badge&logo=apple&logoColor=white" alt="Download DMG">
 </a>
 
@@ -45,7 +45,7 @@ fades away. Two independent reminders, fully configurable, living in the menu ba
 
 **Option 1 — Download the app (easiest)**
 
-1. Grab **[Glow-Reminder.dmg](dist/Glow-Reminder.dmg)** and open it.
+1. Grab **[Glow-Reminder.dmg](https://github.com/E2-Veera/digital_wellbeing/raw/main/dist/Glow-Reminder.dmg)** and open it.
 2. Drag **Glow Reminder** into **Applications**.
 3. First launch: **right-click the app → Open → Open** (needed once, because the app isn't
    notarized by Apple). After that it opens normally.
