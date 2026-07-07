@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💧 Glow Reminder
+# Glow Reminder
 
 ### A tiny macOS menu-bar app that reminds you to **drink water** and **rest your eyes** — starring an animated pixel-you in a hacker/terminal popup.
 
