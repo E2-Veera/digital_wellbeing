@@ -47,10 +47,19 @@ fades away. Two independent reminders, fully configurable, living in the menu ba
 
 1. Grab **[Glow-Reminder.dmg](https://github.com/E2-Veera/digital_wellbeing/raw/main/dist/Glow-Reminder.dmg)** and open it.
 2. Drag **Glow Reminder** into **Applications**.
-3. First launch: **right-click the app → Open → Open** (needed once, because the app isn't
-   notarized by Apple). After that it opens normally.
+3. **Clear the Gatekeeper flag** (one time). Open **Terminal** and run:
+   ```bash
+   xattr -cr "/Applications/Glow Reminder.app"
+   ```
+   Then open the app normally — look for the **`</>` icon** in your menu bar.
 
-Look for the **`</>` icon** in your menu bar.
+> #### ⚠️ "…is damaged / can't verify malware / move to Bin"?
+> That's expected, and the app is **not** malware. macOS shows this for any app that
+> isn't **notarized by Apple** — which requires a paid Apple Developer account ($99/yr)
+> this hobby project doesn't have. The download is tagged "quarantined," and Gatekeeper
+> blocks it. The `xattr -cr` command above removes that quarantine tag so it opens.
+> Don't trust a random command? **Build it yourself** from source (Option 2) — it's all
+> here, ~900 lines of Swift.
 
 **Option 2 — Build from source**
 
