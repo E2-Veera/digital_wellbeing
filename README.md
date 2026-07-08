@@ -45,15 +45,19 @@ fades away. Two independent reminders, living in the menu bar.
 2. Drag **Glow Reminder** into **Applications**.
 3. **Clear the Gatekeeper flag** (one time). Open **Terminal** and paste:
    ```bash
-   xattr -cr "/Applications/Glow Reminder.app"
+   /usr/bin/xattr -cr "/Applications/Glow Reminder.app"
    ```
 4. Open the app — look for the **`</>` icon** in your menu bar.
 
 > #### ⚠️ Seeing "…is damaged / can't verify malware / move to Bin"?
 > That's expected, and the app is **not** malware. macOS shows this for any free app that
-> isn't notarized by Apple (that needs a paid Apple Developer account). The `xattr -cr`
-> command in step 3 removes the "quarantine" tag macOS puts on downloads, so it opens
-> normally. You only do it once.
+> isn't notarized by Apple (that needs a paid Apple Developer account). The command in
+> step 3 removes the "quarantine" tag macOS puts on downloads, so it opens normally — you
+> only do it once. *(Use the full path `/usr/bin/xattr` so it works even if another `xattr`
+> is on your `PATH`.)*
+>
+> **Prefer no Terminal?** After the "Not Opened" dialog, open **System Settings → Privacy &
+> Security**, scroll down, and click **Open Anyway** for Glow Reminder.
 
 ---
 
