@@ -1,8 +1,8 @@
 <div align="center">
 
-# Glow Reminder
+# 💧 Glow Reminder
 
-### A tiny macOS menu-bar app that reminds you to **drink water** and **rest your eyes** — starring an animated pixel-you in a hacker/terminal popup.
+### A tiny macOS menu-bar app that reminds you to **drink water** and **rest your eyes** — starring an animated 3D avatar of *you* in a hacker/terminal popup.
 
 <img src="assets/preview.png" alt="Glow Reminder preview" width="560">
 
@@ -15,8 +15,7 @@
 <br><br>
 
 ![Platform](https://img.shields.io/badge/macOS-12%2B-000000?style=flat-square&logo=apple&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-5-F05138?style=flat-square&logo=swift&logoColor=white)
-![AppKit](https://img.shields.io/badge/AppKit-native-blue?style=flat-square)
+![Price](https://img.shields.io/badge/price-free-2ea44f?style=flat-square)
 ![Size](https://img.shields.io/badge/download-~24MB-informational?style=flat-square)
 
 </div>
@@ -27,131 +26,95 @@
 
 Your own **animated 3D avatar** walks onto the screen, does an action (drinks water / rests
 his eyes), and a **neon-green terminal card** fades in with your message — then it quietly
-fades away. Two independent reminders, fully configurable, living in the menu bar.
+fades away. Two independent reminders, living in the menu bar.
 
-- 🧑‍💻 **Terminal / "developer" aesthetic** — dark card, window dots, `>` prompt, blinking
-  cursor, SF Mono, soft neon glow.
-- 🎬 **Your avatar, transparent & animated** — drop in a video and it's background-removed,
-  centered, and stabilised automatically.
-- ⏱️ **Message syncs to the action** — the card appears exactly when he drinks; then holds
-  for a few seconds and auto-dismisses (no buttons to click).
-- 💧👀 **Two reminders** — water (right side of screen) and 20/20/20 eye rest (left side),
-  each with its own avatar, interval, and message.
-- 🪶 **Menu-bar only** — no dock clutter, native AppKit, zero dependencies.
+- 🧑‍💻 **Terminal / "developer" look** — dark card, window dots, `>` prompt, blinking cursor,
+  neon-green monospace text.
+- 🎬 **Your avatar, animated** — a little 3D you that walks in, drinks/rests, and thumbs-up.
+- ⏱️ **Message syncs to the action** — the card appears right when he drinks, holds a few
+  seconds, then auto-dismisses (no buttons to click).
+- 💧👀 **Two reminders** — water (enters from the right) and 20/20/20 eye rest (from the
+  left), each with its own avatar, interval, and message.
+- 🪶 **Menu-bar only** — no dock clutter, quietly runs in the background.
 
 ---
 
 ## ⬇️ Install
 
-**Option 1 — Download the app (easiest)**
-
-1. Grab **[Glow-Reminder.dmg](https://github.com/E2-Veera/digital_wellbeing/raw/main/dist/Glow-Reminder.dmg)** and open it.
+1. **[Download Glow-Reminder.dmg](https://github.com/E2-Veera/digital_wellbeing/raw/main/dist/Glow-Reminder.dmg)** and open it.
 2. Drag **Glow Reminder** into **Applications**.
-3. **Clear the Gatekeeper flag** (one time). Open **Terminal** and run:
+3. **Clear the Gatekeeper flag** (one time). Open **Terminal** and paste:
    ```bash
    xattr -cr "/Applications/Glow Reminder.app"
    ```
-   Then open the app normally — look for the **`</>` icon** in your menu bar.
+4. Open the app — look for the **`</>` icon** in your menu bar.
 
-> #### ⚠️ "…is damaged / can't verify malware / move to Bin"?
-> That's expected, and the app is **not** malware. macOS shows this for any app that
-> isn't **notarized by Apple** — which requires a paid Apple Developer account ($99/yr)
-> this hobby project doesn't have. The download is tagged "quarantined," and Gatekeeper
-> blocks it. The `xattr -cr` command above removes that quarantine tag so it opens.
-> Don't trust a random command? **Build it yourself** from source (Option 2) — it's all
-> here, ~900 lines of Swift.
-
-**Option 2 — Build from source**
-
-```bash
-git clone <this-repo> && cd glow-reminder
-./build.sh                     # compiles + bundles "Glow Reminder.app"
-open "build/Glow Reminder.app"
-```
-Needs Xcode command-line tools (`xcode-select --install`). No Xcode GUI required.
-Package your own installer any time with `./make_dmg.sh` → `dist/Glow-Reminder.dmg`.
+> #### ⚠️ Seeing "…is damaged / can't verify malware / move to Bin"?
+> That's expected, and the app is **not** malware. macOS shows this for any free app that
+> isn't notarized by Apple (that needs a paid Apple Developer account). The `xattr -cr`
+> command in step 3 removes the "quarantine" tag macOS puts on downloads, so it opens
+> normally. You only do it once.
 
 ---
 
-## 🕹️ Usage
+## 🕹️ Using it
 
 Click the **`</>` menu-bar icon**:
 
 | Item | Does |
 |---|---|
-| 💧 **Drink water now** | Preview the water reminder |
-| 👁 **Eye break now** | Preview the 20/20/20 eye reminder |
-| ⏸ **Pause / Resume** | Stop or restart the timers |
-| ⚙️ **Settings** | Intervals, messages, hold time, sound, flip |
-| 🖼 **Avatars ▸** | Set the water / eye avatar, open the folder |
+| 💧 **Drink water now** | Show the water reminder right now |
+| 👁 **Eye break now** | Show the 20/20/20 eye reminder |
+| ⏸ **Pause / Resume** | Stop or restart the reminders |
+| ⚙️ **Settings** | Intervals, messages, hold time, sound, flip avatar |
+| 🖼 **Avatars ▸** | Set your water / eye avatar |
 | ⏻ **Quit** | Exit |
 
 **Defaults:** water every **45 min**, eyes every **20 min** (20-second rest), each held on
-screen for **5 s** after the animation. All configurable in **Settings**.
+screen for **5 s** after the animation. Change any of it in **Settings**.
 
 ---
 
-## 🎬 Two avatars — one per reminder
+## 🎬 Make it *you* — your own avatar
 
-There are two slots, **water** and **eye**. Each plays its own animation. The water avatar
-enters from the **right**; the eye avatar enters from the **left** (fixed layout).
+There are two avatars: **water** (walks in from the **right**) and **eye** (walks in from the
+**left**). Set each one from the menu → **Avatars ▸ Set Water Avatar…** / **Set Eye Avatar…**
+→ pick a **transparent GIF** of your animation.
 
-### From a video (recommended)
+### Generate your avatar with AI
 
-MP4/MOV can't store transparency, so exporters bake a **checkerboard** into the pixels.
-`make_avatar.sh` handles all of it — removes the checkerboard (even the pocket *between the
-legs*), keeps solid props like a water bottle, centers & stabilises the character, and
-detects the action moment so the message appears right then:
+Use an image-to-video tool (Google **Gemini / Veo**, Sora, Runway, Kling…). Upload a **photo
+of yourself** and paste one of the prompts below. Ask for a **transparent background**, and
+end the action on a **thumbs-up** (the app freezes on the last frame). Then export it as a
+transparent GIF and set it from the **Avatars** menu.
 
-```bash
-./make_avatar.sh water assets/drink_water_animation.mp4
-./make_avatar.sh eye   assets/eye_break_animation.mp4
-./build.sh
-```
+**💧 Water avatar** — *walks in from the right, drinks, thumbs-up* (made in Gemini):
 
-### Or a ready transparent GIF/PNG
+> An animated 3D avatar walks in from the right side of the frame. He is an exact match to
+> the provided reference image, maintaining the same facial features, hairstyle, skin tone,
+> glasses, clothing, proportions, and overall appearance throughout the animation. The
+> background remains completely transparent. As he comes to a natural stop, he raises the
+> large Stanley tumbler he is holding with his right hand and brings it to his mouth. Ensure
+> the tumbler remains in his hand until it reaches his lips. He takes a realistic sip,
+> briefly tilts the tumbler as if drinking, and then lowers it back to a relaxed position at
+> his side. After finishing the drink, he looks directly toward the viewer, smiles
+> naturally, and gives a confident thumbs-up gesture with his left hand while continuing to
+> hold the tumbler in his right hand. Keep all movements smooth, physically accurate, and
+> naturally timed, ensuring the tumbler stays consistently aligned with his hand throughout
+> the animation. Maintain the exact face, glasses, clothing, and overall appearance from the
+> reference image for the entire video.
 
-Menu → **Avatars ▸ Set Water Avatar…** / **Set Eye Avatar…** → pick a transparent file.
-Avatars live in `~/Library/Application Support/GlowReminder/` (`frames_water/`,
-`frames_eye/`) — so **you and a friend never collide**; each person's avatars are local.
+**👀 Eye avatar** — *walks in from the left, cleans glasses, thumbs-up*:
 
-> **Share it:** send someone the `.dmg`; they set their own avatars from the menu. Or send
-> the project and they run `make_avatar.sh` on their two clips.
+> An animated 3D avatar walks in from the left. He reaches into his right pants pocket with
+> his right hand and pulls out a tissue. Then, using his left hand, he reaches up, grabs his
+> glasses, and physically removes them from his face (ensuring the glasses remain on his
+> face until his hand touches them). He wipes the glasses clean with the tissue, puts them
+> back on using both hands, throws the tissue away, and gives a thumbs-up. Keep the
+> background transparent and maintain the exact face and clothing from the reference image.
 
----
-
-## 🧠 How it works (the fun parts)
-
-- **Background keying** (`tools/key_frames.py`, NumPy + SciPy): samples the real background
-  brightness from the border, then removes any region — border-connected *or* enclosed —
-  that matches it, while keeping bright interior objects (bottle, logo). Defringes and
-  feathers the edges so there's no halo or jaggies.
-- **Motion-preserving stabilisation:** a fixed viewport centered on the character's settled
-  position keeps his real walk-in while planting his feet — no drift, no jitter.
-- **Action detection:** a per-frame "cup-to-mouth" signal finds when he drinks, so the
-  message reveal is timed to the animation (falls back to "arrival" for non-drink clips).
-- **Frame extraction** (`tools/extract_frames.swift`, AVFoundation): pulls PNG frames from
-  any video — no `ffmpeg` needed.
-- **The app** (`app/main.swift`, ~900 lines of AppKit): a borderless floating `NSPanel`,
-  custom-drawn terminal card + pill buttons, per-slot avatar cache, play-once frame player.
-
----
-
-## 📁 Project structure
-
-```
-app/main.swift               # the whole app (Swift / AppKit)
-build.sh                     # compile + bundle Glow Reminder.app
-make_dmg.sh                  # package the app into dist/Glow-Reminder.dmg
-make_avatar.sh               # video → transparent avatar for a slot (water|eye)
-tools/extract_frames.swift   # AVFoundation frame extractor
-tools/key_frames.py          # background removal + stabilise + action detection
-tools/make_icon.py           # builds the menu-bar + app icons
-Resources/avatar_water/      # water avatar frames  (+ fps.txt, reveal.txt)
-Resources/avatar_eye/        # eye avatar frames
-assets/                      # source videos, icons, preview
-dist/Glow-Reminder.dmg       # the downloadable installer (after ./make_dmg.sh)
-```
+> **Tip:** keep the direction right for water and left for eye, always end on a thumbs-up,
+> and make sure the background is transparent for the cleanest look.
 
 ---
 
