@@ -4,6 +4,13 @@ build/
 # Compiled helper binary (regenerate with make_avatar.sh)
 tools/bin/
 
+# Generated DMG background + temp images (regenerate with ./make_dmg.sh)
+Resources/dmg_bg.png
+Resources/dmg_bg@2x.png
+Resources/_apps_icon.png
+dist/_*.dmg
+dist/_*.tiff
+
 # Python
 __pycache__/
 *.pyc
