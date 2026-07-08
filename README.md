@@ -8,7 +8,7 @@
 
 <br>
 
-<a href="https://github.com/E2-Veera/digital_wellbeing/raw/main/dist/Glow-Reminder.dmg">
+<a href="https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder.dmg">
   <img src="https://img.shields.io/badge/Download-Glow%20Reminder.dmg-2ea44f?style=for-the-badge&logo=apple&logoColor=white" alt="Download DMG">
 </a>
 
@@ -41,7 +41,7 @@ fades away. Two independent reminders, living in the menu bar.
 
 ## ⬇️ Install
 
-1. **[Download Glow-Reminder.dmg](https://github.com/E2-Veera/digital_wellbeing/raw/main/dist/Glow-Reminder.dmg)** and open it.
+1. **[Download Glow-Reminder.dmg](https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder.dmg)** and open it.
 2. Drag **Glow Reminder** into **Applications**.
 3. **Clear the Gatekeeper flag** (one time). Open **Terminal** and paste:
    ```bash

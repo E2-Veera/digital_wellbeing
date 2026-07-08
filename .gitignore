@@ -17,3 +17,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Distributable DMG lives in GitHub Releases, not the repo
+dist/Glow-Reminder.dmg
