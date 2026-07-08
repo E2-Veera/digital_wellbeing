@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💧 Glow Reminder
+# Glow Reminder
 
 ### A tiny macOS menu-bar app that reminds you to **drink water** and **rest your eyes** — starring an animated 3D avatar of *you* in a hacker/terminal popup.
 
@@ -106,12 +106,25 @@ transparent GIF and set it from the **Avatars** menu.
 
 **👀 Eye avatar** — *walks in from the left, cleans glasses, thumbs-up*:
 
-> An animated 3D avatar walks in from the left. He reaches into his right pants pocket with
-> his right hand and pulls out a tissue. Then, using his left hand, he reaches up, grabs his
-> glasses, and physically removes them from his face (ensuring the glasses remain on his
-> face until his hand touches them). He wipes the glasses clean with the tissue, puts them
-> back on using both hands, throws the tissue away, and gives a thumbs-up. Keep the
-> background transparent and maintain the exact face and clothing from the reference image.
+> An animated 3D avatar walks in from the left side of the frame. He is an exact match to
+> the provided reference image, maintaining the same facial features, hairstyle, skin tone,
+> glasses, clothing, proportions, and overall appearance throughout the animation. The
+> background remains completely transparent. As he comes to a natural stop, he reaches into
+> his right pants pocket with his right hand and pulls out a folded cleaning tissue. He then
+> transfers his attention to his glasses. Using his left hand, he reaches up and firmly grips
+> the glasses by the frame, ensuring the glasses remain properly positioned on his face until
+> the moment his hand makes contact with them. He gently removes the glasses from his face
+> and holds them securely in his left hand. With his right hand, he unfolds the tissue and
+> carefully wipes both lenses and the frame using realistic cleaning motions, rotating the
+> glasses slightly to clean each side. Once finished, he brings the glasses back to his face
+> and uses both hands to accurately position and adjust them so they sit naturally and evenly.
+> After confirming the glasses are properly in place, he crumples the used tissue, tosses it
+> naturally off-screen, and then looks directly toward the viewer with a friendly smile.
+> Finally, he gives a confident thumbs-up gesture with his right hand. Keep all movements
+> smooth, physically accurate, and naturally timed, ensuring the glasses remain aligned with
+> his hands during removal and replacement, and that they never disappear, float, or detach
+> unrealistically. Maintain the exact face, glasses, clothing, and overall appearance from
+> the reference image for the entire animation.
 
 > **Tip:** keep the direction right for water and left for eye, always end on a thumbs-up,
 > and make sure the background is transparent for the cleanest look.
