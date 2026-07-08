@@ -65,6 +65,8 @@ fades away. Two independent reminders, living in the menu bar.
 
 Click the **`</>` menu-bar icon**:
 
+<img src="assets/menu_preview.png" alt="Glow Reminder menu" width="240">
+
 | Item | Does |
 |---|---|
 | 💧 **Drink water now** | Show the water reminder right now |
