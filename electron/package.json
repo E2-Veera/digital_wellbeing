@@ -5,6 +5,7 @@
   "description": "Menu-bar/tray reminders to drink water and rest your eyes, with your own animated avatar.",
   "author": "E2-Veera",
   "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/E2-Veera/digital_wellbeing.git" },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -20,6 +21,7 @@
   "build": {
     "appId": "com.glowreminder.app",
     "productName": "Glow Reminder",
+    "publish": { "provider": "github", "owner": "E2-Veera", "repo": "digital_wellbeing" },
     "asar": false,
     "files": ["main.js", "preload.js", "renderer/**/*", "assets/**/*"],
     "mac": {
