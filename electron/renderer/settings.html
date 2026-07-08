@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <h2>💧 Water</h2>
+  <label class="chk"><input type="checkbox" id="waterEnabled"> Enable water reminders</label>
+  <div class="row"><span>Every (minutes)</span><input type="number" id="waterIntervalMin" min="1" max="1440"></div>
+  <div class="row"><span>Message</span><input type="text" id="waterMessage"></div>
+
+  <h2>👀 Eyes (20/20/20)</h2>
+  <label class="chk"><input type="checkbox" id="eyeEnabled"> Enable eye reminders</label>
+  <div class="row"><span>Every (minutes)</span><input type="number" id="eyeIntervalMin" min="1" max="1440"></div>
+  <div class="row"><span>Rest for (seconds)</span><input type="number" id="eyeBreakSeconds" min="1" max="600"></div>
+  <div class="row"><span>Message</span><input type="text" id="eyeMessage"></div>
+
+  <h2>⚙️ General</h2>
+  <div class="row"><span>Hold on screen (sec)</span><input type="number" id="holdSeconds" min="0" max="120"></div>
+  <label class="chk"><input type="checkbox" id="playSound"> Play a sound with each reminder</label>
+  <label class="chk"><input type="checkbox" id="flipAvatar"> Flip avatar left ↔ right</label>
+
+  <button id="save">Save</button>
+  <script src="settings.js"></script>
+</body>
+</html>

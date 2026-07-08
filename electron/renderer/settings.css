@@ -1,0 +1,25 @@
+:root { --neon: rgb(46, 164, 79); --bg: #f6f7f9; --fg: #1c1f24; --line: #dfe2e7; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16181d; --fg: #e6e8ec; --line: #2a2e35; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 18px 22px 22px; font: 13px -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--fg); }
+h2 { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #8a909a;
+  margin: 16px 0 8px; }
+h2:first-child { margin-top: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; margin: 7px 0; gap: 12px; }
+.row span { color: var(--fg); }
+.row input[type=text] { flex: 1; }
+input[type=text], input[type=number] {
+  background: var(--bg); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 8px; font: inherit;
+}
+input[type=number] { width: 80px; text-align: right; }
+input[type=text] { width: 260px; }
+.chk { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+button#save {
+  margin-top: 20px; width: 100%; padding: 9px; border: none; border-radius: 8px;
+  background: var(--neon); color: #fff; font: 600 14px inherit; cursor: pointer;
+}
+button#save:active { opacity: .85; }

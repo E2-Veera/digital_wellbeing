@@ -1,22 +1,17 @@
 <div align="center">
 
-# Glow Reminder
+# 💧 Glow Reminder
 
-### A tiny macOS menu-bar app that reminds you to **drink water** and **rest your eyes** — starring an animated 3D avatar of *you* in a hacker/terminal popup.
+### Cross-platform reminders to **drink water** and **rest your eyes** — starring an animated 3D avatar of *you* in a hacker/terminal popup. Runs on **macOS, Windows, and Linux**.
 
 <img src="assets/preview.png" alt="Glow Reminder preview" width="560">
 
 <br>
 
-<a href="https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder.dmg">
-  <img src="https://img.shields.io/badge/Download-Glow%20Reminder.dmg-2ea44f?style=for-the-badge&logo=apple&logoColor=white" alt="Download DMG">
-</a>
-
-<br><br>
-
-![Platform](https://img.shields.io/badge/macOS-12%2B-000000?style=flat-square&logo=apple&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-11%2B-000000?style=flat-square&logo=apple&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%2B-0078D6?style=flat-square&logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-AppImage%20%7C%20deb-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Price](https://img.shields.io/badge/price-free-2ea44f?style=flat-square)
-![Size](https://img.shields.io/badge/download-~24MB-informational?style=flat-square)
 
 </div>
 
@@ -26,44 +21,69 @@
 
 Your own **animated 3D avatar** walks onto the screen, does an action (drinks water / rests
 his eyes), and a **neon-green terminal card** fades in with your message — then it quietly
-fades away. Two independent reminders, living in the menu bar.
+fades away. Two independent reminders, living in your menu bar / system tray.
 
-- 🧑‍💻 **Terminal / "developer" look** — dark card, window dots, `>` prompt, blinking cursor,
-  neon-green monospace text.
-- 🎬 **Your avatar, animated** — a little 3D you that walks in, drinks/rests, and thumbs-up.
+- 🧑‍💻 **Terminal / "developer" look** — dark card, window dots, `>` prompt, blinking cursor.
+- 🎬 **Your avatar, animated** — walks in, drinks/rests, and thumbs-up.
 - ⏱️ **Message syncs to the action** — the card appears right when he drinks, holds a few
-  seconds, then auto-dismisses (no buttons to click).
+  seconds, then auto-dismisses (click anywhere to close early).
 - 💧👀 **Two reminders** — water (enters from the right) and 20/20/20 eye rest (from the
   left), each with its own avatar, interval, and message.
-- 🪶 **Menu-bar only** — no dock clutter, quietly runs in the background.
+- 🖥️ **One app, three OSes** — macOS, Windows, and Linux.
 
 ---
 
-## ⬇️ Install
+## ⬇️ Download & Install
 
-1. **[Download Glow-Reminder.dmg](https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder.dmg)** and open it.
-2. Drag **Glow Reminder** into **Applications**.
-3. **Clear the Gatekeeper flag** (one time). Open **Terminal** and paste:
-   ```bash
-   /usr/bin/xattr -cr "/Applications/Glow Reminder.app"
-   ```
-4. Open the app — look for the **`</>` icon** in your menu bar.
+Grab the installer for your OS from the **[Releases page](https://github.com/E2-Veera/digital_wellbeing/releases/latest)**, then:
 
-> #### ⚠️ Seeing "…is damaged / can't verify malware / move to Bin"?
-> That's expected, and the app is **not** malware. macOS shows this for any free app that
-> isn't notarized by Apple (that needs a paid Apple Developer account). The command in
-> step 3 removes the "quarantine" tag macOS puts on downloads, so it opens normally — you
-> only do it once. *(Use the full path `/usr/bin/xattr` so it works even if another `xattr`
-> is on your `PATH`.)*
->
-> **Prefer no Terminal?** After the "Not Opened" dialog, open **System Settings → Privacy &
-> Security**, scroll down, and click **Open Anyway** for Glow Reminder.
+### 🍎 macOS — `.dmg`
+1. Open the `.dmg`, drag **Glow Reminder** into **Applications**.
+2. First launch (unsigned free app): open **Terminal** and run
+   `/usr/bin/xattr -cr "/Applications/Glow Reminder.app"` — or **System Settings → Privacy &
+   Security → Open Anyway**.
+
+### 🪟 Windows — `.exe`
+1. Run **`Glow Reminder Setup x.y.z.exe`** and follow the installer.
+2. Windows SmartScreen may warn (unsigned app) → click **More info → Run anyway**.
+3. It launches to the **system tray** (bottom-right, near the clock).
+
+### 🐧 Linux — `.AppImage` or `.deb`
+- **AppImage** (any distro): `chmod +x Glow-Reminder-*.AppImage` then double-click or run it.
+- **Debian/Ubuntu**: `sudo dpkg -i glow-reminder_*.deb` (or open it with Software Install).
+- It appears in the **system tray** (a `libappindicator` package may be needed on some
+  desktops: `sudo apt install libappindicator3-1`).
+
+> **No installers in Releases yet?** They're produced by the **Build desktop apps** GitHub
+> Action (`.github/workflows/build-desktop.yml`) — run it from the **Actions** tab, or push
+> a `v*` tag, and it builds macOS/Windows/Linux installers and attaches them to the release.
+> Or build it yourself below.
+
+---
+
+## 🛠️ Run / build from source (any OS)
+
+Needs **Node.js 18+**.
+
+```bash
+cd electron
+npm install
+npm start                 # run it
+```
+
+Build an installer for the OS you're on:
+
+```bash
+npm run dist:mac          # → .dmg      (on macOS)
+npm run dist:win          # → .exe      (on Windows)
+npm run dist:linux        # → .AppImage + .deb  (on Linux)
+```
 
 ---
 
 ## 🕹️ Using it
 
-Click the **`</>` menu-bar icon**:
+Click the **`</>` tray icon** (menu bar on macOS, system tray on Windows/Linux):
 
 <img src="assets/menu_preview.png" alt="Glow Reminder menu" width="240">
 
@@ -83,16 +103,16 @@ screen for **5 s** after the animation. Change any of it in **Settings**.
 
 ## 🎬 Make it *you* — your own avatar
 
-There are two avatars: **water** (walks in from the **right**) and **eye** (walks in from the
-**left**). Set each one from the menu → **Avatars ▸ Set Water Avatar…** / **Set Eye Avatar…**
-→ pick a **transparent GIF** of your animation.
+Two avatars: **water** (walks in from the **right**) and **eye** (walks in from the
+**left**). Set each from the tray menu → **Avatars ▸ Set Water Avatar…** / **Set Eye
+Avatar…** → pick a **transparent GIF** of your animation.
 
 ### Generate your avatar with AI
 
 Use an image-to-video tool (Google **Gemini / Veo**, Sora, Runway, Kling…). Upload a **photo
 of yourself** and paste one of the prompts below. Ask for a **transparent background**, and
-end the action on a **thumbs-up** (the app freezes on the last frame). Then export it as a
-transparent GIF and set it from the **Avatars** menu.
+end the action on a **thumbs-up**. Then export it as a transparent GIF and set it from the
+**Avatars** menu.
 
 **💧 Water avatar** — *walks in from the right, drinks, thumbs-up* (made in Gemini):
 
@@ -112,8 +132,8 @@ transparent GIF and set it from the **Avatars** menu.
 
 **👀 Eye avatar** — *walks in from the left, cleans glasses, thumbs-up*:
 
-> An animated 3D avatar walks in from the left side of the frame. He is an exact match to
-> the provided reference image, maintaining the same facial features, hairstyle, skin tone,
+> An animated 3D avatar walks in from the left side of the frame. He is an exact match to the
+> provided reference image, maintaining the same facial features, hairstyle, skin tone,
 > glasses, clothing, proportions, and overall appearance throughout the animation. The
 > background remains completely transparent. As he comes to a natural stop, he reaches into
 > his right pants pocket with his right hand and pulls out a folded cleaning tissue. He then
@@ -136,6 +156,9 @@ transparent GIF and set it from the **Avatars** menu.
 > and make sure the background is transparent for the cleanest look.
 
 ---
+
+<sub>A native macOS (Swift/AppKit) build also lives in this repo (`app/`, `build.sh`) — the
+cross-platform Electron app in `electron/` is the recommended one for all three OSes.</sub>
 
 <div align="center">
 

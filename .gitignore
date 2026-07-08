@@ -20,3 +20,7 @@ __pycache__/
 
 # Distributable DMG lives in GitHub Releases, not the repo
 dist/Glow-Reminder.dmg
+
+# Electron
+electron/node_modules/
+electron/dist/
