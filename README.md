@@ -35,7 +35,15 @@ fades away. Two independent reminders, living in your menu bar / system tray.
 
 ## ⬇️ Download & Install
 
-Grab the installer for your OS from the **[Releases page](https://github.com/E2-Veera/digital_wellbeing/releases/latest)**, then:
+| OS | Download | After downloading |
+|---|---|---|
+| 🍎 **macOS** | [**Glow-Reminder-mac.dmg**](https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder-mac.dmg) | Open → drag to **Applications** → run the `xattr` command below |
+| 🪟 **Windows** | [**Glow-Reminder-windows.exe**](https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder-windows.exe) | Run the installer → **More info → Run anyway** |
+| 🐧 **Ubuntu / Linux** | [**.AppImage**](https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder-linux.AppImage) · [**.deb**](https://github.com/E2-Veera/digital_wellbeing/releases/latest/download/Glow-Reminder-linux.deb) | `chmod +x *.AppImage` & run, or `sudo dpkg -i *.deb` |
+
+<sub>Links point to the latest release. If one 404s, the installers are still being built by CI (see the note under the per-OS steps).</sub>
+
+Per-OS details:
 
 ### 🍎 macOS — `.dmg`
 1. Open the `.dmg`, drag **Glow Reminder** into **Applications**.

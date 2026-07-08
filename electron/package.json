@@ -24,12 +24,14 @@
     "files": ["main.js", "preload.js", "renderer/**/*", "assets/**/*"],
     "mac": {
       "category": "public.app-category.healthcare-fitness",
-      "target": ["dmg"],
-      "icon": "assets/icon.png"
+      "target": [{ "target": "dmg", "arch": "universal" }],
+      "icon": "assets/icon.png",
+      "artifactName": "Glow-Reminder-mac.${ext}"
     },
     "win": {
-      "target": ["nsis", "portable"],
-      "icon": "assets/icon.png"
+      "target": ["nsis"],
+      "icon": "assets/icon.png",
+      "artifactName": "Glow-Reminder-windows.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -41,7 +43,8 @@
       "target": ["AppImage", "deb"],
       "category": "Utility",
       "icon": "assets/icon.png",
-      "maintainer": "E2-Veera"
+      "maintainer": "E2-Veera",
+      "artifactName": "Glow-Reminder-linux.${ext}"
     }
   }
 }
