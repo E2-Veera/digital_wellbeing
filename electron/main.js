@@ -8,6 +8,14 @@ const { pathToFileURL } = require('url');
 const ASSETS = path.join(__dirname, 'assets');
 const isMac = process.platform === 'darwin';
 
+// Ubuntu 24.04+ restricts unprivileged user namespaces (AppArmor), which makes
+// Electron's sandbox abort on launch. This app renders only local content, so
+// disabling the sandbox on Linux is safe and lets it run on every distro.
+if (process.platform === 'linux') {
+  app.commandLine.appendSwitch('no-sandbox');
+  app.commandLine.appendSwitch('disable-gpu-sandbox');
+}
+
 // ---------------------------------------------------------------- settings
 const DEFAULTS = {
   waterEnabled: true, waterIntervalMin: 45,

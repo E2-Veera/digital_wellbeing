@@ -56,11 +56,25 @@ Per-OS details:
 2. Windows SmartScreen may warn (unsigned app) → click **More info → Run anyway**.
 3. It launches to the **system tray** (bottom-right, near the clock).
 
-### 🐧 Linux — `.AppImage` or `.deb`
-- **AppImage** (any distro): `chmod +x Glow-Reminder-*.AppImage` then double-click or run it.
-- **Debian/Ubuntu**: `sudo dpkg -i glow-reminder_*.deb` (or open it with Software Install).
-- It appears in the **system tray** (a `libappindicator` package may be needed on some
-  desktops: `sudo apt install libappindicator3-1`).
+### 🐧 Linux — `.deb` (recommended) or `.AppImage`
+**Ubuntu / Debian (incl. Ubuntu 24.04):**
+```bash
+sudo dpkg -i Glow-Reminder-linux.deb        # or double-click → Software Install
+```
+
+**AppImage (any distro):**
+```bash
+chmod +x Glow-Reminder-linux.AppImage
+./Glow-Reminder-linux.AppImage
+```
+> On **Ubuntu 24.04** the AppImage needs FUSE 2, which isn't preinstalled:
+> `sudo apt install libfuse2t64`. Or run it without FUSE:
+> `./Glow-Reminder-linux.AppImage --appimage-extract-and-run`.
+
+- The app runs with the sandbox disabled on Linux (required for Ubuntu 24.04's namespace
+  restrictions) — it only ever shows local content, so this is safe.
+- Tray icon missing on GNOME? `sudo apt install gir1.2-appindicator3-0.1` (or add the
+  *AppIndicator* GNOME extension).
 
 > **No installers in Releases yet?** They're produced by the **Build desktop apps** GitHub
 > Action (`.github/workflows/build-desktop.yml`) — run it from the **Actions** tab, or push
