@@ -57,19 +57,25 @@ Per-OS details:
 3. It launches to the **system tray** (bottom-right, near the clock).
 
 ### 🐧 Linux — `.deb` (recommended) or `.AppImage`
-**Ubuntu / Debian (incl. Ubuntu 24.04):**
-```bash
-sudo dpkg -i Glow-Reminder-linux.deb        # or double-click → Software Install
-```
 
-**AppImage (any distro):**
+**Ubuntu / Debian (incl. Ubuntu 24.04) — install the `.deb`:**
+```bash
+sudo apt install ./Glow-Reminder-linux.deb
+```
+> **Why not double-click it?** Ubuntu 24.04's **App Center only installs apps from its
+> store — it can't install local `.deb` files**, so double-clicking says *"unknown
+> source / can't install."* That's an Ubuntu limitation, not a problem with the app. The
+> `apt install ./…` command above is the correct way (it also pulls in any dependencies).
+> Prefer a click-to-install GUI? Install one first: `sudo apt install gdebi`, then
+> right-click the `.deb` → **Open With → GDebi Package Installer** → Install.
+
+**AppImage (no install needed, any distro):**
 ```bash
 chmod +x Glow-Reminder-linux.AppImage
 ./Glow-Reminder-linux.AppImage
 ```
-> On **Ubuntu 24.04** the AppImage needs FUSE 2, which isn't preinstalled:
-> `sudo apt install libfuse2t64`. Or run it without FUSE:
-> `./Glow-Reminder-linux.AppImage --appimage-extract-and-run`.
+> Ubuntu 24.04 needs FUSE 2 for AppImages: `sudo apt install libfuse2t64` — or run it
+> without FUSE: `./Glow-Reminder-linux.AppImage --appimage-extract-and-run`.
 
 - The app runs with the sandbox disabled on Linux (required for Ubuntu 24.04's namespace
   restrictions) — it only ever shows local content, so this is safe.
